@@ -22,10 +22,10 @@ const isoDay = i => { const d = dayDate(i); return d.getFullYear() + '-' + Strin
 const SHELLS = [['Noir onyx', '#1f1d24'], ['Blanc nacre', '#efebe4'], ['Sable', '#d8bf9c'], ['Rose poudré', '#eab9b6'], ['Argent', '#c4c8d0'], ['Or champagne', '#d8ae63'], ['Lavande', '#9076c4'], ['Bleu nuit', '#34539a'], ['Vert sauge', '#94ad93'], ['Rouge carmin', '#a62f3c']];
 const SHELL_PRICE = 14.9;
 const PRODUCTS = [
-  { id: 'box', n: 'Boîtier de recharge', p: 24.9, tag: 'Essentiel', pc: '#8b5cff', d: 'Un second boîtier compact : trois recharges complètes en déplacement.', f: ['3 recharges complètes', 'USB-C, charge rapide', 'Témoin lumineux'] },
-  { id: 'case', n: 'Étui de voyage', p: 14.9, tag: 'Nouveau', pc: '#ff8a3d', d: 'Étui rigide façon cuir pour la bague et trois coques.', f: ['Coque rigide', '3 emplacements', 'Fermeture aimantée'] },
-  { id: 'kit', n: 'Kit de nettoyage', p: 9.9, tag: null, pc: '#22b8ff', d: 'Spray doux et microfibre pour une coque impeccable.', f: ['Spray 30 ml sans alcool', 'Microfibre lavable', 'Toutes coques'] },
-  { id: 'chm', n: 'Pack charms', p: 7.9, tag: null, pc: '#ff4d8d', d: 'Étoile, lune et cœur à clipser sur ton boîtier.', f: ['3 charms', 'Acier inoxydable', 'Clip universel'] }
+  { id: 'box', n: 'Boîtier de recharge', p: 24.9, tag: 'Essentiel', pc: '#857B88', d: 'Un second boîtier compact : trois recharges complètes en déplacement.', f: ['3 recharges complètes', 'USB-C, charge rapide', 'Témoin lumineux'] },
+  { id: 'case', n: 'Étui de voyage', p: 14.9, tag: 'Nouveau', pc: '#A8706A', d: 'Étui rigide façon cuir pour la bague et trois coques.', f: ['Coque rigide', '3 emplacements', 'Fermeture aimantée'] },
+  { id: 'kit', n: 'Kit de nettoyage', p: 9.9, tag: null, pc: '#6F7E6A', d: 'Spray doux et microfibre pour une coque impeccable.', f: ['Spray 30 ml sans alcool', 'Microfibre lavable', 'Toutes coques'] },
+  { id: 'chm', n: 'Pack charms', p: 7.9, tag: null, pc: '#C9B2AE', d: 'Étoile, lune et cœur à clipser sur ton boîtier.', f: ['3 charms', 'Acier inoxydable', 'Clip universel'] }
 ];
 const SPORTS = [['Course à pied', 'run', 11, 170], ['Vélo', 'bike', 8, 0], ['Natation', 'swim', 9, 0], ['Marche', 'walk', 4, 105], ['Randonnée', 'mount', 6, 95], ['Musculation', 'weight', 6, 10], ['HIIT', 'hiit', 12, 60], ['Yoga', 'yoga', 3, 0], ['Football', 'foot', 9, 110], ['Basket', 'basket', 8, 90], ['Volley', 'volley', 6, 60], ['Rugby', 'rugby', 10, 100], ['Tennis', 'tennis', 7, 70], ['Padel', 'padel', 7, 70], ['Badminton', 'bad', 6, 60], ['Danse', 'dance', 6, 70], ['Boxe', 'box', 11, 40], ['Escalade', 'climb', 8, 10], ['Roller', 'skate', 7, 0], ['Ski', 'snow', 7, 0], ['Aviron', 'row', 9, 0], ['Surf', 'surf', 6, 0], ['Hockey', 'hockey', 8, 100], ['Équitation', 'horse', 5, 0]];
 const GOALS = [['sleep', 'Mieux dormir', 'moon', 'd-sleep'], ['move', 'Plus bouger', 'steps', 'd-act'], ['stress', 'Moins de stress', 'wind', 'd-calm'], ['energy', 'Plus d’énergie', 'bolt', 'd-temp'], ['recover', 'Mieux récupérer', 'lotus', 'd-rec'], ['heart', 'Cœur en forme', 'heart', 'd-heart']];
@@ -85,9 +85,9 @@ const status = v => v >= 85 ? { t: 'Excellente forme', s: 'Optimal', k: 'ok' } :
 const stressLvl = v => v < 35 ? 'Faible' : v < 55 ? 'Modéré' : 'Élevé';
 function mood(d) {
   const w = scores(d).well, sp = .6 + d.sc / 90;
-  if (w >= 80) return { c: ['#ffd27a', '#ff4d8d', '#7b5cff'], sp, amp: .08 };
-  if (w >= 68) return { c: ['#7dffd2', '#2fb8ff', '#8b5cff'], sp, amp: .065 };
-  return { c: ['#b9a6ff', '#5b5bff', '#241a70'], sp: sp * .7, amp: .05 };
+  if (w >= 80) return { c: ['#F2DED9', '#C08B83', '#8E5A55'], sp, amp: .08 };
+  if (w >= 68) return { c: ['#E6EBE2', '#A3B09D', '#6F7E6A'], sp, amp: .065 };
+  return { c: ['#E6DCE2', '#A39AA5', '#5A5260'], sp: sp * .7, amp: .05 };
 }
 const avgK = (k, end = S.di, n = 7) => { const a = S.d.slice(Math.max(0, end - n + 1), end + 1); return a.reduce((x, d) => x + d[k], 0) / a.length; };
 
@@ -156,10 +156,10 @@ function records() {
   let streak = 0; for (let i = 29; i >= 0 && S.d[i].st >= 7000; i--) streak++;
   const mx = k => S.d.reduce((m, d) => Math.max(m, d[k]), 0);
   return [
-    { c: ['#b9a6ff', '#6c63ff'], i: 'moon', v: fh(mx('sl')), l: 'Plus longue nuit' },
-    { c: ['#ffc08a', '#ff3d7f'], i: 'steps', v: nf(mx('st')), l: 'Record de pas' },
-    { c: ['#8cfff0', '#22b8ff'], i: 'hrv', v: mx('hrv') + ' ms', l: 'Meilleure HRV' },
-    { c: ['#ffe2b6', '#c98a52'], i: 'flame', v: Math.max(streak, 3) + ' jours', l: 'Série active' }
+    { c: ['#857B88', '#4A4252'], i: 'moon', v: fh(mx('sl')), l: 'Plus longue nuit' },
+    { c: ['#C08B83', '#A8706A'], i: 'steps', v: nf(mx('st')), l: 'Record de pas' },
+    { c: ['#A9B5A3', '#6F7E6A'], i: 'hrv', v: mx('hrv') + ' ms', l: 'Meilleure HRV' },
+    { c: ['#C9A283', '#A8706A'], i: 'flame', v: Math.max(streak, 3) + ' jours', l: 'Série active' }
   ];
 }
 

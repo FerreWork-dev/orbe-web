@@ -7,10 +7,10 @@ const pct = (v, a, b) => Math.max(0, Math.min(100, (v - a) / (b - a) * 100));
 
 /* Anneau de progression en dégradé. Les couleurs viennent du domaine (--c1 / --c2) du parent. */
 function ring(p, sz, w, o = {}) {
-  const { inner = '', track = 'rgba(255,255,255,.08)', glow = false, ad = 150, c1 = 'var(--c1)', c2 = 'var(--c2)', live = '' } = o;
+  const { inner = '', track = 'rgba(42,37,48,.08)', glow = false, ad = 150, c1 = 'var(--c1)', c2 = 'var(--c2)', live = '' } = o;
   p = Math.max(0, Math.min(100, p));
   const m = sz / 2, r = m - w / 2 - 1, C = 2 * Math.PI * r, off = C * (1 - p / 100), id = gid();
-  return `<div class="rg${sz >= 100 ? ' swp' : ''}" style="width:${sz}px;height:${sz}px"><svg width="${sz}" height="${sz}" viewBox="0 0 ${sz} ${sz}"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:${c1}"/><stop offset="1" style="stop-color:${c2}"/></linearGradient></defs><circle cx="${m}" cy="${m}" r="${r}" fill="none" stroke="${track}" stroke-width="${w}"/>${p > 0 ? `<circle class="arcp"${live ? ` data-l="${live}"` : ''} cx="${m}" cy="${m}" r="${r}" fill="none" stroke="url(#${id})" stroke-width="${w}" stroke-linecap="round" stroke-dasharray="${C.toFixed(2)}" style="--c:${C.toFixed(2)};--ad:${ad}ms;stroke-dashoffset:${off.toFixed(2)}${glow ? `;filter:drop-shadow(0 0 ${Math.round(w * .7)}px ${c1})` : ''}" transform="rotate(-90 ${m} ${m})"/>` : ''}</svg>${inner ? `<div class="in">${inner}</div>` : ''}</div>`;
+  return `<div class="rg${sz >= 100 ? ' swp' : ''}" style="width:${sz}px;height:${sz}px"><svg width="${sz}" height="${sz}" viewBox="0 0 ${sz} ${sz}"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:${c1}"/><stop offset="1" style="stop-color:${c2}"/></linearGradient></defs><circle cx="${m}" cy="${m}" r="${r}" fill="none" stroke="${track}" stroke-width="${w}"/>${p > 0 ? `<circle class="arcp"${live ? ` data-l="${live}"` : ''} cx="${m}" cy="${m}" r="${r}" fill="none" stroke="url(#${id})" stroke-width="${w}" stroke-linecap="round" stroke-dasharray="${C.toFixed(2)}" style="--c:${C.toFixed(2)};--ad:${ad}ms;stroke-dashoffset:${off.toFixed(2)}" transform="rotate(-90 ${m} ${m})"/>` : ''}</svg>${inner ? `<div class="in">${inner}</div>` : ''}</div>`;
 }
 
 /* Anneaux concentriques (objectifs du jour). L = [{p,c1,c2}] */
@@ -20,7 +20,7 @@ function rings3(L, sz, w = 13, gap = 5) {
     const r = m - w / 2 - k * (w + gap) - 1, C = 2 * Math.PI * r, p = Math.max(0, Math.min(100, o.p)), id = gid();
     defs += `<linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${o.c1}"/><stop offset="1" stop-color="${o.c2}"/></linearGradient>`;
     s += `<circle cx="${m}" cy="${m}" r="${r}" fill="none" stroke="${o.c1}" stroke-opacity=".15" stroke-width="${w}"/>`;
-    if (p > 0) s += `<circle class="arcp" cx="${m}" cy="${m}" r="${r}" fill="none" stroke="url(#${id})" stroke-width="${w}" stroke-linecap="round" stroke-dasharray="${C.toFixed(2)}" style="--c:${C.toFixed(2)};--ad:${200 + k * 140}ms;stroke-dashoffset:${(C * (1 - p / 100)).toFixed(2)};filter:drop-shadow(0 0 5px ${o.c1}88)" transform="rotate(-90 ${m} ${m})"/>`;
+    if (p > 0) s += `<circle class="arcp" cx="${m}" cy="${m}" r="${r}" fill="none" stroke="url(#${id})" stroke-width="${w}" stroke-linecap="round" stroke-dasharray="${C.toFixed(2)}" style="--c:${C.toFixed(2)};--ad:${200 + k * 140}ms;stroke-dashoffset:${(C * (1 - p / 100)).toFixed(2)}" transform="rotate(-90 ${m} ${m})"/>`;
   });
   return `<div class="rg swp" style="width:${sz}px;height:${sz}px"><svg width="${sz}" height="${sz}" viewBox="0 0 ${sz} ${sz}"><defs>${defs}</defs>${s}</svg></div>`;
 }
@@ -58,10 +58,10 @@ function lineChart(vals, o = {}) {
   let s = `<svg class="plot" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" style="height:${h}px"><defs>
 <linearGradient id="${g1}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--c1);stop-opacity:.42"/><stop offset="1" style="stop-color:var(--c2);stop-opacity:0"/></linearGradient>
 <linearGradient id="${g2}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" style="stop-color:var(--c2)"/><stop offset="1" style="stop-color:var(--c1)"/></linearGradient></defs>`;
-  for (const f of [.25, .5, .75]) s += `<line x1="0" x2="${w}" y1="${h * f}" y2="${h * f}" stroke="rgba(255,255,255,.06)" stroke-dasharray="3 5" vector-effect="non-scaling-stroke"/>`;
+  for (const f of [.25, .5, .75]) s += `<line x1="0" x2="${w}" y1="${h * f}" y2="${h * f}" stroke="rgba(42,37,48,.07)" stroke-dasharray="3 5" vector-effect="non-scaling-stroke"/>`;
   if (band) s += `<rect x="0" width="${w}" y="${Y(band[1])}" height="${Math.max(2, Y(band[0]) - Y(band[1]))}" fill="var(--c1)" opacity=".08"/>`;
   if (area) s += `<path class="area" d="${d}L${w} ${h}L0 ${h}Z" fill="url(#${g1})"/>`;
-  if (avg) s += `<line x1="0" x2="${w}" y1="${Y(mean)}" y2="${Y(mean)}" stroke="rgba(255,255,255,.35)" stroke-dasharray="2 4" vector-effect="non-scaling-stroke"/>`;
+  if (avg) s += `<line x1="0" x2="${w}" y1="${Y(mean)}" y2="${Y(mean)}" stroke="rgba(42,37,48,.3)" stroke-dasharray="2 4" vector-effect="non-scaling-stroke"/>`;
   s += `<path class="draw" pathLength="1" d="${d}" fill="none" stroke="url(#${g2})" stroke-width="3" stroke-linecap="round" vector-effect="non-scaling-stroke" style="filter:drop-shadow(0 4px 8px var(--c1))"/></svg>`;
   const dot = `<span class="ldot" style="left:${last[0] / w * 100}%;top:${last[1]}px"></span>`;
   const xl = labels.length ? `<div class="xl">${labels.map(l => `<span>${l}</span>`).join('')}</div>` : '';
@@ -85,7 +85,7 @@ function spark(vals, h = 46) {
 }
 
 /* Phases de sommeil (hypnogramme) en HTML : éveil, REM, léger, profond. */
-const STAGES = [['Éveil', '#ffb36b'], ['REM', '#4fd6ff'], ['Léger', '#9b87ff'], ['Profond', '#5a3dff']];
+const STAGES = [['Éveil', '#C9B2AE'], ['REM', '#A8706A'], ['Léger', '#857B88'], ['Profond', '#4A4252']];
 function hypnoChart(H, h = 150, mini = false) {
   let t = 0, segs = '', joins = '', prev = null;
   H.segs.forEach((s, k) => {
@@ -106,13 +106,13 @@ function stressBars(v, h = 90, now = 24) {
 
 /* Roue du cycle sur 28 jours. */
 function cycleWheel(day, sz = 230) {
-  const m = sz / 2, r = m - 16, col = k => k < 5 ? '#ff6fae' : k < 11 ? '#9b87ff' : k < 16 ? '#2ee6c4' : '#ffb35a';
+  const m = sz / 2, r = m - 16, col = k => k < 5 ? '#8E5A55' : k < 11 ? '#C9B2AE' : k < 16 ? '#6F7E6A' : '#C9A283';
   let s = '';
   for (let k = 0; k < 28; k++) {
     const a0 = (k / 28) * 2 * Math.PI - Math.PI / 2 + .035, a1 = ((k + 1) / 28) * 2 * Math.PI - Math.PI / 2 - .035;
     s += `<path d="M${(m + r * Math.cos(a0)).toFixed(2)} ${(m + r * Math.sin(a0)).toFixed(2)}A${r} ${r} 0 0 1 ${(m + r * Math.cos(a1)).toFixed(2)} ${(m + r * Math.sin(a1)).toFixed(2)}" stroke="${col(k)}" stroke-width="${k == day ? 20 : 13}" fill="none" opacity="${k == day ? 1 : .55}" style="animation:fadein .5s ${k * 25}ms backwards"/>`;
   }
   const a = ((day + .5) / 28) * 2 * Math.PI - Math.PI / 2;
-  s += `<circle cx="${(m + r * Math.cos(a)).toFixed(2)}" cy="${(m + r * Math.sin(a)).toFixed(2)}" r="6" fill="#fff" style="filter:drop-shadow(0 0 8px #fff)"/>`;
+  s += `<circle cx="${(m + r * Math.cos(a)).toFixed(2)}" cy="${(m + r * Math.sin(a)).toFixed(2)}" r="6" fill="#2A2530" stroke="#F7F3EF" stroke-width="2.5"/>`;
   return `<svg width="${sz}" height="${sz}" viewBox="0 0 ${sz} ${sz}">${s}</svg>`;
 }

@@ -72,10 +72,10 @@ col+=fr*mix(c2,c1,0.4)*1.25;gl_FragColor=vec4(col,1.0);}`;
     const R = newR();
     R.setPixelRatio(DPR(1.75)); R.setClearColor(0, 0);
     const scn = new THREE.Scene(), cam = new THREE.PerspectiveCamera(34, 1, .1, 20); cam.position.z = 4.3;
-    const u = { t: { value: 0 }, c1: { value: new THREE.Color('#ffd27a') }, c2: { value: new THREE.Color('#ff4d8d') }, c3: { value: new THREE.Color('#7b5cff') }, amp: { value: .15 }, sp: { value: 1 }, press: { value: 0 } };
+    const u = { t: { value: 0 }, c1: { value: new THREE.Color('#EBD3CD') }, c2: { value: new THREE.Color('#B07A73') }, c3: { value: new THREE.Color('#7E4F4B') }, amp: { value: .15 }, sp: { value: 1 }, press: { value: 0 } };
     const mesh = new THREE.Mesh(new THREE.IcosahedronGeometry(1, 12), new THREE.ShaderMaterial({ uniforms: u, vertexShader: VS, fragmentShader: FS }));
     scn.add(mesh);
-    O = { R, scn, cam, u, mesh, tg: { c: ['#ffd27a', '#ff4d8d', '#7b5cff'].map(c => new THREE.Color(c)), amp: .15, sp: 1 }, press: 0, on: false, t: 0, last: 0, drawn: false, el: null };
+    O = { R, scn, cam, u, mesh, tg: { c: ['#EBD3CD', '#B07A73', '#7E4F4B'].map(c => new THREE.Color(c)), amp: .15, sp: 1 }, press: 0, on: false, t: 0, last: 0, drawn: false, el: null };
     R.domElement.addEventListener('pointerdown', () => { O.press = 1; });
     return O;
   }

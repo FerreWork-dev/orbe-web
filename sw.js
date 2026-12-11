@@ -1,7 +1,7 @@
 /* Orbe — version web installable : tout est gardé sur l'appareil après la première visite,
    l'appli s'ouvre donc sans réseau. Chaque ouverture vérifie en arrière-plan s'il y a du neuf :
    la nouvelle version s'affiche à l'ouverture suivante. */
-const CACHE = 'orbe-v2';
+const CACHE = 'orbe-v3';
 const FILES = [
   './', 'index.html', 'manifest.webmanifest', 'icon.svg', 'css/app.css', 'fonts/outfit.woff2',
   'vendor/capacitor.js', 'vendor/capacitor-app.js', 'vendor/three.min.js',

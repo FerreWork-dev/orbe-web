@@ -26,7 +26,7 @@ function trendOf(k, i = S.di) {
   const m = M[k], prev = S.d.slice(Math.max(0, i - 7), i).map(x => x[m.k]); if (!prev.length) return '';
   const av = prev.reduce((a, b) => a + b, 0) / prev.length, v = S.d[i][m.k], p = (v - av) / av * 100;
   if (Math.abs(p) < 1) return `<span class="trend" style="--tc:var(--fg2)">= stable</span>`;
-  const good = m.up == null ? null : (p > 0) == !!m.up, tc = good == null ? 'var(--fg2)' : good ? 'var(--ok)' : '#ff7a8a';
+  const good = m.up == null ? null : (p > 0) == !!m.up, tc = good == null ? 'var(--fg2)' : good ? 'var(--ok)' : 'var(--bad)';
   return `<span class="trend" style="--tc:${tc}">${ic(p > 0 ? 'up' : 'down', 14)}${Math.abs(p).toFixed(0)} %</span>`;
 }
 
@@ -40,14 +40,14 @@ function vHome() {
   }).join('');
   const line = s.well >= 80 ? `Ton corps est prêt : <b>nuit réparatrice</b> et <b>récupération solide</b>. Une belle journée pour te dépasser.`
     : s.well >= 65 ? `Bonne base aujourd’hui. <b>Bouge un peu plus</b> pour finir en beauté.` : `Ton corps demande du calme : <b>journée douce</b> et coucher tôt.`;
-  const dl = delta ? `<span class="trend" style="--tc:${delta > 0 ? 'var(--ok)' : '#ff7a8a'};margin-left:6px">${ic(delta > 0 ? 'up' : 'down', 13)}${Math.abs(delta)} vs veille</span>` : '';
+  const dl = delta ? `<span class="trend" style="--tc:${delta > 0 ? 'var(--ok)' : 'var(--bad)'};margin-left:6px">${ic(delta > 0 ? 'up' : 'down', 13)}${Math.abs(delta)} vs veille</span>` : '';
   const C = [['sleep', 'Sommeil', s.sleep, 'd-sleep'], ['rec', 'Récup.', s.rec, 'd-rec'], ['act', 'Activité', s.act, 'd-act'], ['stress', 'Sérénité', s.calm, 'd-calm']];
   return `
 <div class="hello ani"><div><div class="cap">${cap1(dayDate(S.di).toLocaleDateString('fr-BE', { weekday: 'long', day: 'numeric', month: 'long' }))}</div><h1>${greet()}${nm ? `, <span class="gt d-aur">${esc(nm)}</span>` : ''}</h1></div></div>
 <div class="week ani">${week}</div>
 <section class="orbhero ani" style="--o1:${md.c[0]};--o2:${md.c[1]};--o3:${md.c[2]}">
   <div class="orb-glow"></div>
-  <div class="arc">${ring(s.well, 300, 5, { c1: md.c[0], c2: md.c[1], track: 'rgba(255,255,255,.06)', glow: true, ad: 300 })}</div>
+  <div class="arc">${ring(s.well, 300, 5, { c1: md.c[0], c2: md.c[1], track: 'rgba(42,37,48,.07)', ad: 300 })}</div>
   <div class="gl" data-a="coach" data-orb>${GL.ok() ? '' : '<div class="orb-css"></div>'}</div>
   <div class="orb-txt"><div class="n num" data-cu="${s.well}">${s.well}</div><div class="l">${st.t}</div></div>
   <span class="orb-tap">${ic('sparkles', 14)} Touche l’orbe pour parler au coach</span>
@@ -62,12 +62,12 @@ function homeStories(d, s) {
   const H = hypno(S.di), A = dayAct(S.di), now = S.di == 29 ? new Date().getHours() + 1 : 24, avgSl = avgK('sl', S.di - 1);
   const dm = Math.round((d.sl - avgSl) * 60);
   const sleep = `<div class="card tint story d-sleep pr ani" data-a="open" data-v="sleep" data-vt="sleep">
-  <div class="st-h"><span class="ti">${ic('moon', 18)}</span><span class="lab">Sommeil</span><span class="chipv" style="--c:#c3b5ff">Score ${s.sleep}</span>${ic('chev', 18, 'ch')}</div>
+  <div class="st-h"><span class="ti">${ic('moon', 18)}</span><span class="lab">Sommeil</span><span class="chipv" style="--c:#4A4252">Score ${s.sleep}</span>${ic('chev', 18, 'ch')}</div>
   <div class="big num">${fhB(d.sl)}</div>
   <p class="st-s">${dm >= 0 ? `<b>${dm} min de plus</b> que ta moyenne` : `<b>${-dm} min de moins</b> que ta moyenne`} · ${fh(H.tot[3] / 60)} de sommeil profond</p>
   <div style="margin-top:14px">${hypnoChart(H, 54, true)}</div>
   <div class="kv"><div><span>Coucher</span><b class="num">${clk(H.bed)}</b></div><div><span>Réveil</span><b class="num">${clk(H.wake)}</b></div><div><span>Efficacité</span><b class="num">${H.eff} %</b></div></div></div>`;
-  const R = [{ p: d.st / 100, c1: '#ffa13d', c2: '#ff3d7f' }, { p: A.min / 45 * 100, c1: '#2ee6c4', c2: '#22b8ff' }, { p: A.kc / 500 * 100, c1: '#b98bff', c2: '#6c63ff' }];
+  const R = [{ p: d.st / 100, c1: '#BD8A83', c2: '#A8706A' }, { p: A.min / 45 * 100, c1: '#8C9A86', c2: '#6F7E6A' }, { p: A.kc / 500 * 100, c1: '#857B88', c2: '#4A4252' }];
   const act = `<div class="card tint story d-act pr ani" data-a="open" data-v="act" data-vt="act">
   <div class="st-h"><span class="ti">${ic('flame', 18)}</span><span class="lab">Activité</span>${ic('chev', 18, 'ch')}</div>
   <div class="row-f" style="gap:18px">${rings3(R, 124, 12, 4)}<div class="legend">
@@ -79,7 +79,7 @@ function homeStories(d, s) {
   <div class="st-h"><span class="ti hb" style="--bp:${(60 / d.hr).toFixed(2)}s">${icf('heart', 18)}</span><span class="lab">Cœur</span><span class="cap">bat à ${d.hr} bpm</span>${ic('chev', 18, 'ch')}</div>
   <div class="split"><div><div class="big num">${d.hr}<small>bpm</small></div><p class="st-s">Au repos · HRV <b>${d.hrv} ms</b></p></div><div style="width:46%">${spark(S.d.slice(Math.max(0, S.di - 6), S.di + 1).map(x => x.hr))}</div></div></div>`;
   const stress = `<div class="card tint story d-calm pr ani" data-a="open" data-v="stress" data-vt="stress">
-  <div class="st-h"><span class="ti">${ic('stress', 18)}</span><span class="lab">Stress</span><span class="chipv" style="--c:#8fe9ff">${stressLvl(d.sc)}</span>${ic('chev', 18, 'ch')}</div>
+  <div class="st-h"><span class="ti">${ic('stress', 18)}</span><span class="lab">Stress</span><span class="chipv" style="--c:#766C7A">${stressLvl(d.sc)}</span>${ic('chev', 18, 'ch')}</div>
   ${stressBars(stressDay(S.di), 64, now)}
   <div class="row-f mt"><p class="st-s" style="flex:1;margin:0">Pic vers <b>10 h</b>, calme en soirée.</p><button class="btn sm" data-a="breath">${ic('wind', 16)} Respirer</button></div></div>`;
   const tdev = d.t - avgK('t', S.di);
@@ -124,7 +124,7 @@ function fxBg(k, d) {
   /* étoiles : trois groupes qui scintillent ensemble (3 calques au lieu de 34) */
   if (k == 'sleep') { const R = rng(9); return `<div class="moon"></div>` + [0, 1, 2].map(g => `<div class="stars" style="--t:${3 + g * 1.3}s;--dl:${-g * 1.1}s">${Array.from({ length: 12 }, () => `<i style="left:${(R() * 100).toFixed(1)}%;top:${(R() * 100).toFixed(1)}%;opacity:${(.35 + R() * .65).toFixed(2)}"></i>`).join('')}</div>`).join(''); }
   /* tracé du cœur qui défile comme un moniteur (un seul glissement, joué par la carte graphique) */
-  if (k == 'heart') { const beat = 'M0 30h60l8-14 8 30 10-44 9 40 6-12h99'; return `<div class="ecg" style="--bp:${(60 / d.hr).toFixed(2)}s"><svg viewBox="0 0 400 60" preserveAspectRatio="none"><path d="${beat}M200 30h60l8-14 8 30 10-44 9 40 6-12h99" fill="none" stroke="#ff4d7d" stroke-width="2.5" stroke-linejoin="round"/></svg></div>`; }
+  if (k == 'heart') { const beat = 'M0 30h60l8-14 8 30 10-44 9 40 6-12h99'; return `<div class="ecg" style="--bp:${(60 / d.hr).toFixed(2)}s"><svg viewBox="0 0 400 60" preserveAspectRatio="none"><path d="${beat}M200 30h60l8-14 8 30 10-44 9 40 6-12h99" fill="none" stroke="#8E5A55" stroke-width="2.5" stroke-linejoin="round"/></svg></div>`; }
   if (k == 'act') { const R = rng(4); return Array.from({ length: 16 }, () => `<i class="ember" style="left:${(R() * 100).toFixed(1)}%;--t:${(3 + R() * 3).toFixed(1)}s;--dl:${(R() * 4).toFixed(1)}s;--dx:${Math.round((R() - .5) * 60)}px"></i>`).join(''); }
   if (k == 'stress' || k == 'hrv' || k == 'rec') return [0, 1].map(j => `<svg class="wave" style="bottom:${j * 14}px;--t:${9 + j * 5}s;opacity:${.35 - j * .12}" viewBox="0 0 800 80" preserveAspectRatio="none"><path d="M0 40Q100 10 200 40T400 40T600 40T800 40V80H0z" fill="var(--c1)"/></svg>`).join('');
   return '';
@@ -161,7 +161,7 @@ function metricMore(k, d) {
   if (k == 'heart') {
     const P = hrDay(S.di), now = S.di == 29 ? Math.max(8, Math.floor((new Date().getHours() * 60 + new Date().getMinutes()) / 15)) : 96, v = P.slice(0, now);
     const z = [0, 0, 0, 0]; v.forEach(b => z[b < 70 ? 0 : b < 100 ? 1 : b < 130 ? 2 : 3]++);
-    const ZC = [['Repos', '#ff8fb0'], ['Léger', '#ff5c8a'], ['Modéré', '#ff3d6e'], ['Intense', '#d4004c']];
+    const ZC = [['Repos', '#E6CFCA'], ['Léger', '#C9B2AE'], ['Modéré', '#A8706A'], ['Intense', '#8E5A55']];
     return `<div class="sh"><h3>Aujourd’hui heure par heure</h3></div>
 <div class="card d-heart">${lineChart(v, { h: 140, avg: false, tips: v.map((b, j) => `<small>${clk(j / 4)}</small>${b} bpm`), labels: ['0 h', '6 h', '12 h', '18 h', '24 h'] })}
 <div class="zones">${z.map((n, j) => n ? `<i style="flex-grow:${n};background:${ZC[j][1]};animation-delay:${j * .1}s"></i>` : '').join('')}</div>
@@ -176,7 +176,7 @@ function metricMore(k, d) {
 <div class="card tint d-calm mt"><div class="row-f">${ic('wind', 26)}<div style="flex:1"><b style="font-size:16px">Respiration guidée</b><p class="st-s" style="margin-top:2px">1 minute pour faire redescendre la pression.</p></div></div><button class="btn blk mt" data-a="breath">${icf('play', 16)} Commencer</button></div>`;
   }
   if (k == 'act') {
-    const A = dayAct(S.di), R = [{ p: d.st / 100, c1: '#ffa13d', c2: '#ff3d7f' }, { p: A.min / 45 * 100, c1: '#2ee6c4', c2: '#22b8ff' }, { p: A.kc / 500 * 100, c1: '#b98bff', c2: '#6c63ff' }];
+    const A = dayAct(S.di), R = [{ p: d.st / 100, c1: '#BD8A83', c2: '#A8706A' }, { p: A.min / 45 * 100, c1: '#8C9A86', c2: '#6F7E6A' }, { p: A.kc / 500 * 100, c1: '#857B88', c2: '#4A4252' }];
     return `<div class="sh"><h3>Objectifs du jour</h3></div>
 <div class="card d-act"><div class="row-f" style="gap:18px">${rings3(R, 130)}<div class="legend"><div class="lg d-act"><i></i><div><span>Pas</span><b class="num">${nf(d.st)}</b></div></div><div class="lg d-mint"><i></i><div><span>Minutes actives</span><b class="num">${A.min} min</b></div></div><div class="lg d-sleep"><i></i><div><span>Calories</span><b class="num">${A.kc} kcal</b></div></div></div></div>
 <div class="kv"><div><span>Distance</span><b class="num">${dec(A.km)} km</b></div><div><span>Étages</span><b class="num">${Math.round(d.st / 900)}</b></div><div><span>Heures actives</span><b class="num">${Math.min(12, Math.round(d.st / 1000))}/12</b></div></div>
@@ -197,7 +197,7 @@ ${k == 'hrv' ? `<div class="card d-mint"><div class="row-f" style="justify-conte
 }
 function vCycle() {
   const dd = cycDay(), ph = cycPhase(dd), nx = nextP();
-  return `<section class="dhero d-cyc" data-vt="cycle"><div class="over">Cycle · estimation</div><div class="v num gt">J${dd + 1}<small>/28</small></div><div class="row-f" style="margin-top:10px"><span class="chipv" style="--c:#ff9ccc">${ph[0]}</span></div></section>
+  return `<section class="dhero d-cyc" data-vt="cycle"><div class="over">Cycle · estimation</div><div class="v num gt">J${dd + 1}<small>/28</small></div><div class="row-f" style="margin-top:10px"><span class="chipv" style="--c:#96706B">${ph[0]}</span></div></section>
 <div class="card d-cyc ani" style="display:grid;place-items:center;padding:24px">${cycleWheel(dd)}</div>
 <div class="grid mt ani"><div class="card d-cyc"><span class="ti sm">${ic('cal', 15)}</span><div class="cap" style="margin-top:10px">Prochaines règles</div><b style="font-size:19px">${nx.toLocaleDateString('fr-BE', { day: 'numeric', month: 'long' })}</b></div><div class="card d-rec"><span class="ti sm">${ic('sparkles', 15)}</span><div class="cap" style="margin-top:10px">Fenêtre fertile</div><b style="font-size:19px">J12 → J16</b></div></div>
 <div class="card mt ani"><label class="cap">Début des dernières règles</label><input class="date" type="date" value="${S.cs}" data-i="cs"></div>
@@ -219,8 +219,8 @@ function vStyle() {
 }
 function vShells() {
   const pv = S.pv, own = S.own.includes(pv), worn = S.shell == pv;
-  const cta = worn ? `<button class="btn gl blk" disabled>${ic('check', 18)} Coque portée</button>` : own ? `<button class="btn d-gold blk" data-a="wear" data-v="${pv}" style="color:#2a1606">Porter cette coque</button>` : `<button class="btn blk" data-a="add" data-v="sh${pv}">${ic('bag', 18)} Ajouter au panier · ${eur(SHELL_PRICE)}<span class="shine"></span></button>`;
-  return `<div class="shinfo mt2"><div><h2>${SHELLS[pv][0]}</h2><p class="cap">${worn ? 'Portée en ce moment' : own ? 'Dans ta collection' : 'Coque interchangeable · ' + eur(SHELL_PRICE)}</p></div>${own ? `<span class="chipv ok">${ic('check', 14)} À toi</span>` : `<span class="chipv" style="--c:#ffb3d1">Nouveau</span>`}</div>
+  const cta = worn ? `<button class="btn gl blk" disabled>${ic('check', 18)} Coque portée</button>` : own ? `<button class="btn d-gold blk" data-a="wear" data-v="${pv}" style="color:#fff">Porter cette coque</button>` : `<button class="btn blk" data-a="add" data-v="sh${pv}">${ic('bag', 18)} Ajouter au panier · ${eur(SHELL_PRICE)}<span class="shine"></span></button>`;
+  return `<div class="shinfo mt2"><div><h2>${SHELLS[pv][0]}</h2><p class="cap">${worn ? 'Portée en ce moment' : own ? 'Dans ta collection' : 'Coque interchangeable · ' + eur(SHELL_PRICE)}</p></div>${own ? `<span class="chipv ok">${ic('check', 14)} À toi</span>` : `<span class="chipv" style="--c:#A8706A">Nouveau</span>`}</div>
 <div class="sws">${SHELLS.map((s, i) => `<button class="swb ${i == pv ? 'on' : ''}" data-a="pv" data-v="${i}" aria-label="${s[0]}"><span class="w"><i style="--sc:${s[1]}"></i>${S.own.includes(i) ? `<span class="own">${ic('check', 11)}</span>` : ''}</span>${s[0].split(' ')[0]}</button>`).join('')}</div>
 ${cta}
 <div class="sh"><h3>Nouvelle collection</h3><span class="cap">hiver 2026</span></div>
@@ -244,7 +244,7 @@ function vShop() {
 /* ======================= Moi ======================= */
 function vMoi() {
   const nm = S.name.trim(), lvl = Math.floor(S.xp / 300) + 1, xpIn = S.xp % 300, avgSl = avgK('sl', 29, 30);
-  const badges = [['#ffe2b6', '#c98a52', 'flame', 'Série 7 j', 1], ['#b9a6ff', '#6c63ff', 'moon', 'Nuit parfaite', 1], ['#ffc08a', '#ff3d7f', 'steps', '10 000 pas', 1], ['#8cfff0', '#22b8ff', 'wind', 'Zen', 1], ['#ff9ccc', '#ff3d8a', 'heart', 'Cardio', 1], ['#c8ffea', '#1ee9b6', 'lotus', 'Récup. max', 1], ['#e0e0ff', '#7b7bff', 'trophy', 'Défi gagné', 0], ['#ffe08a', '#ff8a3d', 'mount', 'Explorateur', 0]];
+  const badges = [['#C9A283', '#A8706A', 'flame', 'Série 7 j', 1], ['#857B88', '#4A4252', 'moon', 'Nuit parfaite', 1], ['#C08B83', '#A8706A', 'steps', '10 000 pas', 1], ['#A39AA5', '#766C7A', 'wind', 'Zen', 1], ['#C9B2AE', '#8E5A55', 'heart', 'Cardio', 1], ['#A9B5A3', '#6F7E6A', 'lotus', 'Récup. max', 1], ['#A39AA5', '#5A5260', 'trophy', 'Défi gagné', 0], ['#C9A283', '#B4875F', 'mount', 'Explorateur', 0]];
   return `
 <section class="me ani"><div class="avw d-aur">${ring(xpIn / 3, 116, 5, { glow: true, inner: avatar(nm, 92) })}</div><h2>${nm ? esc(nm) : 'Toi'}</h2><span class="lvl">${icf('star', 15)} Niveau ${lvl} · <span class="num">${nf(S.xp)}</span> pts</span></section>
 <div class="card mt2 ani"><div class="row-f"><span class="cap">Prochain niveau</span><span class="sp"></span><b class="num" style="font-size:14px">${xpIn} / 300 pts</b></div><div class="xp"><i style="width:${xpIn / 3}%"></i></div></div>
@@ -291,7 +291,7 @@ function vOnb() {
   if (s == 3) {
     const p = U.pair;
     b = `<h1 class="obh ani">${p >= 4 ? 'Bague<br><span class="gt d-mint">associée !</span>' : 'Connecte<br><span class="gt d-aur">ta bague.</span>'}</h1><p class="obp ani">${p == 0 ? 'Pose ta bague sur son boîtier, ouvert, à côté du téléphone.' : p == 1 ? 'Recherche des bagues Orbe à proximité…' : p == 2 ? 'Une bague a été trouvée.' : p == 3 ? 'Association en cours…' : 'Tout est prêt. Ta première nuit de mesure commence ce soir.'}</p>
-<div class="radar ${p == 1 || p == 3 ? 'scan' : ''}"><span class="sweep"></span><i></i><i></i><i></i><div class="core">${p >= 4 ? `<svg class="okc" viewBox="0 0 120 120" style="width:84px;height:84px;margin:0"><circle cx="60" cy="60" r="52" fill="none" stroke="#6cffc4" stroke-width="6"/><path d="M38 62l15 15 30-32" fill="none" stroke="#6cffc4" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>` : ringImg(ringQ(SHELLS[S.shell][1]), 96)}</div></div>
+<div class="radar ${p == 1 || p == 3 ? 'scan' : ''}"><span class="sweep"></span><i></i><i></i><i></i><div class="core">${p >= 4 ? `<svg class="okc" viewBox="0 0 120 120" style="width:84px;height:84px;margin:0"><circle cx="60" cy="60" r="52" fill="none" stroke="#6F7E6A" stroke-width="6"/><path d="M38 62l15 15 30-32" fill="none" stroke="#6cffc4" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>` : ringImg(ringQ(SHELLS[S.shell][1]), 96)}</div></div>
 ${p == 2 || p == 3 ? `<div class="found">${ringImg(ringQ(SHELLS[S.shell][1]), 48)}<div style="flex:1"><b>Orbe Ring</b><div class="cap">ORB-A4F2 · signal fort</div></div><span class="chipv ok">${ic('bt', 14)} Proche</span></div>` : ''}`;
   }
   return `<div class="prog">${[0, 1, 2, 3].map(i => `<i style="--p:${i < s ? 1 : i == s ? .5 : 0}"></i>`).join('')}</div><div class="ob" data-k="ob${s}">${b}</div>`;
@@ -301,7 +301,7 @@ function obBar() {
   let main = `<button class="btn d-aur" style="flex:1" data-a="obn">Continuer${ic('chev', 18)}</button>`;
   if (s == 0) main = `<button class="btn d-aur" style="flex:1" data-a="obn">Commencer<span class="shine"></span></button>`;
   if (s == 3) main = p == 0 ? `<button class="btn d-aur" style="flex:1" data-a="pair">${ic('bt', 18)} Rechercher ma bague</button>`
-    : p == 2 ? `<button class="btn d-mint" style="flex:1;color:#04261b" data-a="pairgo">Associer cette bague</button>`
+    : p == 2 ? `<button class="btn d-mint" style="flex:1;color:#fff" data-a="pairgo">Associer cette bague</button>`
       : p >= 4 ? `<button class="btn d-aur" style="flex:1" data-a="obn">Découvrir mon tableau de bord<span class="shine"></span></button>`
         : `<button class="btn gl" style="flex:1" disabled>Patiente un instant…</button>`;
   return (s ? `<button class="ib" style="width:52px;height:52px" data-a="obp" aria-label="Retour">${ic('back', 22)}</button>` : '') + main;

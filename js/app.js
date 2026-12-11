@@ -243,7 +243,7 @@ function confetti(cv) {
   if (!cv) return;
   const r = cv.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1); cv.width = r.width * dpr; cv.height = r.height * dpr;
   const x = cv.getContext('2d'); x.scale(dpr, dpr);
-  const C = ['#8b5cff', '#ff4d8d', '#ffb347', '#6cffc4', '#22b8ff', '#f0c48a'], P = Array.from({ length: 130 }, () => ({ x: r.width / 2, y: r.height * .3, vx: (Math.random() - .5) * 13, vy: -Math.random() * 13 - 4, s: 5 + Math.random() * 6, c: C[Math.random() * C.length | 0], a: Math.random() * 6, va: (Math.random() - .5) * .4, q: Math.random() < .55 }));
+  const C = ['#A8706A', '#8E5A55', '#C9B2AE', '#6F7E6A', '#D3DACD', '#E6CFCA'], P = Array.from({ length: 130 }, () => ({ x: r.width / 2, y: r.height * .3, vx: (Math.random() - .5) * 13, vy: -Math.random() * 13 - 4, s: 5 + Math.random() * 6, c: C[Math.random() * C.length | 0], a: Math.random() * 6, va: (Math.random() - .5) * .4, q: Math.random() < .55 }));
   let t0 = 0;
   Tick.add(now => {
     if (!t0) t0 = now;
@@ -546,7 +546,7 @@ function init() {
   const dk = t => `<button class="dk ${t[3]}" data-a="tab" data-v="${t[0]}" aria-label="${t[2]}"><span class="dki">${ic(t[1], 22, "o")}${icf(t[1], 22, "f")}</span><span class="dkl">${t[2]}</span></button>`;
   dock.innerHTML = `<i class="dk-ind"></i><div class="dk-s">${TABS.slice(0, 2).map(dk).join('')}</div><div class="dk-c"><button class="orbbtn" data-a="qa" aria-label="Actions rapides"><span class="pl">${ic('plus', 26)}</span></button></div><div class="dk-s">${TABS.slice(2).map(dk).join('')}</div>`;
   qaEl.innerHTML = `<div class="scrim" data-a="qa"></div>` + QA.map((q, i) => { const a = ang[i] * Math.PI / 180; return `<button class="qb ${q[3]}" style="--i:${i};--x:${Math.round(Math.cos(a) * 122)}px;--y:${Math.round(-Math.sin(a) * 122)}px" data-a="${q[0]}"><i>${ic(q[1], 24)}</i><b>${q[2]}</b></button>`; }).join('');
-  ptrEl.innerHTML = `<svg width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="rgba(255,255,255,.15)" stroke-width="2.6"/><circle cx="12" cy="12" r="9" fill="none" stroke="#6cffc4" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="40 100" transform="rotate(-90 12 12)"/></svg>`;
+  ptrEl.innerHTML = `<svg width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="rgba(42,37,48,.12)" stroke-width="2.6"/><circle cx="12" cy="12" r="9" fill="none" stroke="#A8706A" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="40 100" transform="rotate(-90 12 12)"/></svg>`;
   GP = "x"; GN = 0; splash.innerHTML = `<div class="sp-b"></div><div class="mk">${mark(104, true)}<span class="wm">${wordmark(30)}</span><span class="tag2">Ton cercle, ton rythme</span></div>`;
   splash.addEventListener('click', boot);
   setTimeout(warmUI, 1280); setTimeout(boot, 1750);
